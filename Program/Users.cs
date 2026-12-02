@@ -17,6 +17,8 @@ public class Borrower : Users
         this.name = name;
         this.age = age;
         this.CPR = CPR;
+
+        Dictionary<string, string> borrowedMedia = new Dictionary<string, string>();
     }
 
     public void BorrowMedia()
