@@ -1,13 +1,13 @@
 public abstract class Users
 {
-    protected string name {get; set;}
-    protected int age {get; set;}
-    protected int CPR {get; set;}
+    public string name {get; set;}
+    public int age {get; set;}
+    public int CPR {get; set;}
 
-    public string GetMediaList<List>()
-    {
-        return MediaList<List>;
-    }
+    //public string GetMediaList<List>()
+    //{
+        // Implementation for getting media list
+    //}
 }
 
 public class Borrower : Users
@@ -17,6 +17,8 @@ public class Borrower : Users
         this.name = name;
         this.age = age;
         this.CPR = CPR;
+
+        Dictionary<string, string> borrowedMedia = new Dictionary<string, string>();
     }
 
     public void BorrowMedia()
