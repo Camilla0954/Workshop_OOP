@@ -1,20 +1,39 @@
 using System;
 using System.IO;
 
-class MediaImp
+public static class MediaManager
 {
-    static void MediaImplementataion()
+    public static List<Media> LoadMedia(string filePath)
     {
-        string filePath = "data.csv";
+        List<Media> mediaList = new List<Media>();
 
         using (StreamReader reader = new StreamReader(filePath))
         {
             string line;
+
             while ((line = reader.ReadLine()) != null)
             {
+                if (string.IsNullOrWhiteSpace(line))
+                {
+                    continue;
+                }
                 string[] values = line.Split(',');  // Split based on the comma delimiter
                                                     // Process values here
+                switch (values[0])
+                {
+                    case "EBook":
+                        mediaList.Add(new EBook(
+                        values[1],
+                        values[2],
+                        values[6],
+                        values[7],
+                        int.Parse(values[8])
+                        ));
+                        break;
+
+                }
             }
         }
+        return mediaList;
     }
 }
