@@ -10,5 +10,5 @@ Console.WriteLine($"{mediaList.Count} media items loaded");
 
 foreach (Media media in mediaList)
 {
-    Console.WriteLine(media.Title);
+    Console.WriteLine(media.Type + ": " + media.Title + " " + media.Year);
 }

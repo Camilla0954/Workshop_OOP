@@ -23,8 +23,10 @@ public static class MediaManager
                 {
                     case "EBook":
                         mediaList.Add(new EBook(
+                        values[0],
                         values[1],
                         values[2],
+                        int.Parse(values[5]),
                         values[6],
                         values[7],
                         int.Parse(values[8])
