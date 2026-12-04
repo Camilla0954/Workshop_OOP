@@ -1,5 +1,7 @@
 using System;
 using System.IO;
+using System.Collections.Generic;
+using MediaCreator;
 
 public static class MediaManager
 {
@@ -16,22 +18,26 @@ public static class MediaManager
             {
                 case "EBook":
                     mediaList.Add(new EBook(
-                    row["Title"],
-                    row["Language"],
-                    row["Author"],
-                    row["ISBN"],
-                    int.Parse(row["Pages"])
+                        row["Type"],
+                        row["Title"],
+                        row["Author"],
+                        int.Parse(row["Year"]),
+                        row["ISBN"],
+                        row["Language"],
+                        int.Parse(row["Pages"])
                     ));
 
                     break;
 
                 case "Movie":
                     mediaList.Add(new Movie(
-                    row["Title"],
-                    row["Language"],
-                    row["Director"],
-                    row["Genre"],
-                    int.Parse(row["Duration"])
+                        row["Type"],
+                        row["Title"],
+                        row["Director"],
+                        row["Genre"],
+                        int.Parse(row["Year"]),
+                        row["Language"],
+                        int.Parse(row["Duration"])
                     ));
 
                     break;
@@ -39,7 +45,9 @@ public static class MediaManager
                 case "Song":
 
                     mediaList.Add(new Song(
+                        row["Type"],
                         row["Title"],
+                        int.Parse(row["Year"]),
                         row["Language"],
                         row["Singer"],
                         row["Composer"],
@@ -51,9 +59,10 @@ public static class MediaManager
                 case "VideoGame":
 
                     mediaList.Add(new VideoGame(
+                        row["Type"],
                         row["Title"],
-                        row["Language"],
                         row["Genre"],
+                        int.Parse(row["Year"]),
                         row["Publisher"],
                         row["Platform"]
                     ));
@@ -63,8 +72,9 @@ public static class MediaManager
                 case "App":
 
                     mediaList.Add(new App(
+                        row["Type"],
                         row["Title"],
-                        row["Language"],
+                        int.Parse(row["Year"]),
                         row["Publisher"],
                         row["Platform"],
                         row["Version"],
@@ -76,7 +86,9 @@ public static class MediaManager
                 case "Podcast":
 
                     mediaList.Add(new Podcast(
+                        row["Type"],
                         row["Title"],
+                        int.Parse(row["Year"]),
                         row["Language"],
                         row["Host"],
                         row["Guest"],
@@ -88,8 +100,9 @@ public static class MediaManager
                 case "Image":
 
                     mediaList.Add(new Image(
+                        row["Type"],
                         row["Title"],
-                        row["Language"],
+                        int.Parse(row["Year"]),
                         row["Resolution"],
                         row["FileFormat"],
                         row["DateTaken"]
