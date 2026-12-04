@@ -30,6 +30,17 @@ public static class MediaManager
                         int.Parse(values[8])
                         ));
                         break;
+                    case "Movie":
+                        mediaList.Add(new Movie(
+                        values[0],
+                        values[1],
+                        values[3],
+                        values[4],
+                        int.Parse(values[5]),
+                        values[7],
+                        int.Parse(values[9])
+                        ));
+                        break;
 
                 }
             }
