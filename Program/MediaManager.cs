@@ -7,44 +7,101 @@ public static class MediaManager
     {
         List<Media> mediaList = new List<Media>();
 
-        using (StreamReader reader = new StreamReader(filePath))
+        List<Dictionary<string, string>> rows = CsvParser.ReadCsv(filePath);
+
+
+        foreach (Dictionary<string, string> row in rows)
         {
-            string line;
-
-            while ((line = reader.ReadLine()) != null)
+            switch (row["Type"])
             {
-                if (string.IsNullOrWhiteSpace(line))
-                {
-                    continue;
-                }
-                string[] values = line.Split(',');  // Split based on the comma delimiter
-                                                    // Process values here
-                switch (values[0])
-                {
-                    case "EBook":
-                        mediaList.Add(new EBook(
-                        values[0],
-                        values[1],
-                        values[2],
-                        int.Parse(values[5]),
-                        values[6],
-                        values[7],
-                        int.Parse(values[8])
-                        ));
-                        break;
-                    case "Movie":
-                        mediaList.Add(new Movie(
-                        values[0],
-                        values[1],
-                        values[3],
-                        values[4],
-                        int.Parse(values[5]),
-                        values[7],
-                        int.Parse(values[9])
-                        ));
-                        break;
+                case "EBook":
+                    mediaList.Add(new EBook(
+                    row["Title"],
+                    row["Language"],
+                    row["Author"],
+                    row["ISBN"],
+                    int.Parse(row["Pages"])
+                    ));
 
-                }
+                    break;
+
+                case "Movie":
+                    mediaList.Add(new Movie(
+                    row["Title"],
+                    row["Language"],
+                    row["Director"],
+                    row["Genre"],
+                    int.Parse(row["Duration"])
+                    ));
+
+                    break;
+
+                case "Song":
+
+                    mediaList.Add(new Song(
+                        row["Title"],
+                        row["Language"],
+                        row["Singer"],
+                        row["Composer"],
+                        row["FileType"]
+                    ));
+
+                    break;
+
+                case "VideoGame":
+
+                    mediaList.Add(new VideoGame(
+                        row["Title"],
+                        row["Language"],
+                        row["Genre"],
+                        row["Publisher"],
+                        row["Platform"]
+                    ));
+
+                    break;
+
+                case "App":
+
+                    mediaList.Add(new App(
+                        row["Title"],
+                        row["Language"],
+                        row["Publisher"],
+                        row["Platform"],
+                        row["Version"],
+                        double.Parse(row["FileSize"])
+                    ));
+
+                    break;
+
+                case "Podcast":
+
+                    mediaList.Add(new Podcast(
+                        row["Title"],
+                        row["Language"],
+                        row["Host"],
+                        row["Guest"],
+                        int.Parse(row["Episode"])
+                    ));
+
+                    break;
+
+                case "Image":
+
+                    mediaList.Add(new Image(
+                        row["Title"],
+                        row["Language"],
+                        row["Resolution"],
+                        row["FileFormat"],
+                        row["DateTaken"]
+                    ));
+
+                    break;
+
+                default:
+
+                    Console.WriteLine(
+                        $"Unknown media type: {row["Type"]}");
+                    break;
             }
         }
         return mediaList;
