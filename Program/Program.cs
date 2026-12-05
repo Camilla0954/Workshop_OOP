@@ -20,19 +20,27 @@ List<Users> users = new List<Users>()
   new Admin("Cisco", 19, 241207, "DiscoCisco67")
 };
 
-static Users? Login(List<Users> users)
+static Users Login(List<Users> users)
 {
     Console.WriteLine("Enter username:");
     Console.ReadLine();
     Console.Write("Enter Password: ");
-    string? password = Console.ReadLine();
+    string password = Console.ReadLine();
 
     foreach (Users user in users)
     {
+        if (password == null)
+        {
+            throw new ArgumentException("Please type in your password");
+        }
         if (user.Password == password)
         {
             Console.WriteLine($"Welcome {user.Name}!");
             return user;
+        }
+        else
+        {
+            Console.WriteLine("Wrong password");
         }
     }
 
