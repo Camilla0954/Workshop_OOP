@@ -1,109 +1,155 @@
 using System;
+using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 
-/*public static class MediaManager
+public static class MediaManager
 {
     public static List<Media> LoadMedia(string filePath)
     {
         List<Media> mediaList = new List<Media>();
 
-        List<Dictionary<string, string>> rows = CsvParser.ReadCsv(filePath);
+        if (!File.Exists(filePath))
+        {
+            Console.WriteLine($"CSV file not found: {filePath}");
+            return mediaList;
+        }
 
+        List<Dictionary<string, string>> rows = CsvParser.ReadCsv(filePath);
 
         foreach (Dictionary<string, string> row in rows)
         {
-            switch (row["Type"])
+            string type = GetValue(row, "Type");
+            string title = GetValue(row, "Title");
+
+            try
             {
-                case "EBook":
-                    mediaList.Add(new EBook(
-                    row["Title"],
-                    row["Language"],
-                    row["Author"],
-                    row["ISBN"],
-                    int.Parse(row["Pages"])
-                    ));
+                int year = ParseInt(row, "Year");
 
-                    break;
+                switch (type)
+                {
+                    case "EBook":
+                        mediaList.Add(new EBook(
+                            type,
+                            title,
+                            GetValue(row, "Author"),
+                            year,
+                            GetValue(row, "ISBN"),
+                            GetValue(row, "Language"),
+                            ParseInt(row, "Pages")
+                        ));
+                        break;
 
-                case "Movie":
-                    mediaList.Add(new Movie(
-                    row["Title"],
-                    row["Language"],
-                    row["Director"],
-                    row["Genre"],
-                    int.Parse(row["Duration"])
-                    ));
+                    case "Movie":
+                        mediaList.Add(new Movie(
+                            type,
+                            title,
+                            GetValue(row, "Director"),
+                            GetValue(row, "Genre"),
+                            year,
+                            GetValue(row, "Language"),
+                            ParseInt(row, "Duration")
+                        ));
+                        break;
 
-                    break;
+                    case "Song":
+                        mediaList.Add(new Song(
+                            type,
+                            title,
+                            year,
+                            GetValue(row, "Language"),
+                            ParseInt(row, "Duration"),
+                            GetValue(row, "Singer"),
+                            GetValue(row, "Composer"),
+                            GetValue(row, "FileType")
+                        ));
+                        break;
 
-                case "Song":
+                    case "VideoGame":
+                        mediaList.Add(new VideoGame(
+                            type,
+                            title,
+                            GetValue(row, "Genre"),
+                            year,
+                            GetValue(row, "Publisher"),
+                            GetValue(row, "Platform")
+                        ));
+                        break;
 
-                    mediaList.Add(new Song(
-                        row["Title"],
-                        row["Language"],
-                        row["Singer"],
-                        row["Composer"],
-                        row["FileType"]
-                    ));
+                    case "App":
+                        mediaList.Add(new App(
+                            type,
+                            title,
+                            year,
+                            GetValue(row, "Publisher"),
+                            GetValue(row, "Platform"),
+                            GetValue(row, "Version"),
+                            ParseDouble(row, "FileSize")
+                        ));
+                        break;
 
-                    break;
+                    case "Podcast":
+                        mediaList.Add(new Podcast(
+                            type,
+                            title,
+                            year,
+                            GetValue(row, "Language"),
+                            GetValue(row, "Host"),
+                            GetValue(row, "Guest"),
+                            ParseInt(row, "Episode")
+                        ));
+                        break;
 
-                case "VideoGame":
+                    case "Image":
+                        mediaList.Add(new Image(
+                            type,
+                            title,
+                            GetValue(row, "Genre"),
+                            year,
+                            GetValue(row, "Resolution"),
+                            GetValue(row, "FileFormat"),
+                            GetValue(row, "DateTaken")
+                        ));
+                        break;
 
-                    mediaList.Add(new VideoGame(
-                        row["Title"],
-                        row["Language"],
-                        row["Genre"],
-                        row["Publisher"],
-                        row["Platform"]
-                    ));
-
-                    break;
-
-                case "App":
-
-                    mediaList.Add(new App(
-                        row["Title"],
-                        row["Language"],
-                        row["Publisher"],
-                        row["Platform"],
-                        row["Version"],
-                        double.Parse(row["FileSize"])
-                    ));
-
-                    break;
-
-                case "Podcast":
-
-                    mediaList.Add(new Podcast(
-                        row["Title"],
-                        row["Language"],
-                        row["Host"],
-                        row["Guest"],
-                        int.Parse(row["Episode"])
-                    ));
-
-                    break;
-
-                case "Image":
-
-                    mediaList.Add(new Image(
-                        row["Title"],
-                        row["Language"],
-                        row["Resolution"],
-                        row["FileFormat"],
-                        row["DateTaken"]
-                    ));
-
-                    break;
-
-                default:
-
-                    Console.WriteLine(
-                        $"Unknown media type: {row["Type"]}");
-                    break;
+                    default:
+                        Console.WriteLine($"Unknown media type: '{type}'");
+                        break;
+                }
+            }
+            catch (FormatException ex)
+            {
+                Console.WriteLine($"Skipping '{title}' ({type}): {ex.Message}");
             }
         }
+
         return mediaList;
+    }
+
+    private static string GetValue(Dictionary<string, string> row, string key)
+    {
+        return row.TryGetValue(key, out string? value) && value is not null
+            ? value.Trim()
+            : string.Empty;
+    }
+
+    private static int ParseInt(Dictionary<string, string> row, string key)
+    {
+        string raw = GetValue(row, key);
+        if (!int.TryParse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture, out int result))
+        {
+            throw new FormatException($"Expected integer for '{key}', got '{raw}'.");
+        }
+        return result;
+    }
+
+    private static double ParseDouble(Dictionary<string, string> row, string key)
+    {
+        string raw = GetValue(row, key).Replace(',', '.');
+        if (!double.TryParse(raw, NumberStyles.Float, CultureInfo.InvariantCulture, out double result))
+        {
+            throw new FormatException($"Expected number for '{key}', got '{raw}'.");
+        }
+        return result;
     }
 }
